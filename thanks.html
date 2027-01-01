@@ -154,7 +154,8 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-<style>/* Logo 2 (Paul, 2026-11-08): the wordmark with the flower out of the cracked W, in ink. */
+<style>
+/* Logo: the wordmark with the flower, in ink. */
 .mc-logo { display: block; fill: var(--ink); }
 .logo .mc-logo { height: 30px; width: auto; aspect-ratio: 3041 / 739; }
 .hero h1 .mc-logo { width: clamp(260px, 34vw, 460px); height: auto; aspect-ratio: 3041 / 739; }
@@ -214,7 +215,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero.wrap { position: relative; max-width: none; padding: 0; }
 .stage { position: relative; border-radius: 0; overflow: hidden; height: min(74vh, 700px); min-height: 520px; background: #bfe3ef; }
 .stage video, .stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.86) 0%, rgba(255,255,255,.6) 34%, rgba(255,255,255,0) 60%); pointer-events: none; }
+.stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.78) 34%, rgba(255,255,255,0) 62%); pointer-events: none; }
 .hero-copy { position: absolute; z-index: 2; left: max(clamp(20px, 5vw, 64px), calc((100vw - 1200px) / 2 + 64px)); top: clamp(28px, 7vh, 72px); max-width: 520px; display: flex; flex-direction: column; gap: 18px; }
 .kicker { font-family: var(--head); font-weight: 700; letter-spacing: .14em; font-size: 14px; color: var(--terra); }
 .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(52px, 7.6vw, 104px); line-height: .9; }
@@ -316,13 +317,6 @@ h2 { font-family: var(--head); font-weight: 800; font-size: clamp(32px, 4.6vw, 5
 .row.flip .visual { order: -1; }
 .visual { position: relative; min-height: 520px; }
 .visual .iphone { width: min(300px, 62%); margin: 0 auto; }
-.chat { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; max-width: 460px; }
-.bubble { align-self: flex-start; display: flex; gap: 10px; align-items: flex-end; max-width: 92%; }
-.bubble img { width: 44px; height: 44px; border-radius: 50%; background: var(--c, #ddd); flex: 0 0 auto; object-fit: cover; }
-.bubble p { background: var(--mist); border-radius: 18px 18px 18px 6px; padding: 10px 14px; font-size: 17px; }
-.bubble.me { align-self: flex-end; }
-.bubble.me p { background: var(--terra); color: #fff; border-radius: 18px 18px 6px 18px; }
-.bubble small { display: block; font-size: 13px; font-weight: 700; color: var(--terra); }
 .float { position: absolute; filter: drop-shadow(0 16px 20px rgba(40,30,20,.18)); }
 .float.a { width: 46%; left: -4%; bottom: 2%; }
 .float.b { width: 34%; right: -2%; top: 4%; }
@@ -464,6 +458,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
    A, a stack of the game's paper cards behind the film; B, single pieces of game UI floating around it.
    The film stands on the left; the hero's castle hangs down on the right. */
 .intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.intro.solo { display: block; }
 .trailer { order: -1; margin: 0; }
 /* The stage keeps its size from the first paint (aspect ratio), so nothing jumps while film and cards load. */
 .buehne { --fw: 62%; --fl: 19%; --ft: 5%; --px: 0; --py: 0; position: relative; width: clamp(340px, 31vw, 450px); aspect-ratio: 100 / 120; }
@@ -584,6 +579,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .steine figcaption, .wunder-wide figcaption { text-align: center; color: var(--ink-2); font-size: 16px; font-style: italic; }
 /* Wonders (W7 draft): the cathedral wide, then the four works in a row like the four styles above. */
 #wunder .lands { margin-top: 40px; }
+/* Nine ranks: eight castles in a calm grid, the emperor's city wide below. */
+.raenge { margin-top: 72px; }
+.raenge h3 { font-family: var(--head); font-size: clamp(26px, 3vw, 36px); text-align: center; }
+.raenge .lands { margin-top: 32px; gap: 28px 20px; }
+.raenge .lands figure:nth-child(even) { transform: none; }
+@media (max-width: 560px) { .raenge .lands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .raenge .lands img { aspect-ratio: 4 / 5; } .raenge .lands figcaption { font-size: 15px; } .raenge .lands figcaption b { font-size: 19px; } }
 </style>
 <style>
 /* W9: Bildreihen im Hochformat (Krieg, Burg), Fakten in zwei Spalten, Burg-Liste */
@@ -596,6 +597,30 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .burg-points { max-width: 760px; margin: 40px auto 0; }
 @media (max-width: 760px) { .phones { grid-template-columns: 1fr; max-width: 320px; } .war .war-facts { grid-template-columns: 1fr; } }
 </style>
+
+<style>
+/* W13/W14: hall by the hour, market row, message at the table */
+.war-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .war-grid.two { grid-template-columns: 1fr; } }
+/* The hall uncut: the day large, golden hour and night beside it. */
+.hours { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px; align-items: start; }
+.hours img { width: 100%; aspect-ratio: 736 / 772; object-fit: cover; border-radius: 16px; }
+.hours img:first-child { grid-row: 1 / span 2; height: 100%; }
+html[lang="en"] q { quotes: "\201C" "\201D"; }
+/* The four styles are wide pictures: two by two, uncut. */
+#welten .lands { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+#welten .lands img { aspect-ratio: 16 / 9; }
+#welten .lands figure:nth-child(even) { transform: none; }
+@media (max-width: 560px) { #welten .lands { grid-template-columns: 1fr; } #wunder .lands img { aspect-ratio: 4 / 5; } }
+#haus .steine { margin-top: 104px; }
+@media (max-width: 640px) { #haus .steine { margin-top: 56px; } }
+.war-grid.two { row-gap: 40px; }
+.war-grid.two figure:nth-child(2) { transform: none; }
+.row.markt { margin-top: 72px; }
+.row.markt h3 { font-family: var(--head); font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; }
+.meldung { margin-top: 22px; padding: 14px 18px; border-radius: 16px; background: #fff; font-style: italic; }
+.meldung small { display: block; font-size: 14px; font-style: normal; font-weight: 700; color: var(--terra); }
+</style>
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="en.html" aria-label="Meadowcrowns"><svg class="mc-logo" viewBox="0 0 3041 739" role="img" aria-hidden="true"><use href="#mc-logo"/></svg></a>
@@ -604,8 +629,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <main class="danke">
   <div class="danke-card">
     <div class="danke-cards" aria-hidden="false">
-      <div class="ebene a1"><img src="img/schwebe-otto.webp" width="360" height="530" alt="Otto, a ruler of Meadowcrowns, wearing a crown"></div>
-      <div class="ebene a2"><img src="img/schwebe-irm.webp" width="360" height="524" alt="Irmtraud, a ruler of Meadowcrowns, wearing a crown"></div>
+      <div class="ebene a1"><img src="img/schwebe-otto-en.webp" width="360" height="530" alt="Otto, a ruler of Meadowcrowns, wearing a crown"></div>
+      <div class="ebene a2"><img src="img/schwebe-irm-en.webp" width="360" height="524" alt="Irmtraud, a ruler of Meadowcrowns, wearing a crown"></div>
     </div>
     <h1>Welcome to the court.</h1>
     <p>Your sign-up is confirmed. We’ll be in touch when there’s something to tell.</p>
