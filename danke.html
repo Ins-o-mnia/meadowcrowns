@@ -297,10 +297,6 @@ h2 { font-family: var(--head); font-weight: 800; font-size: clamp(32px, 4.6vw, 5
 .lands figcaption b { display: block; font-family: var(--head); font-size: 22px; color: var(--ink); }
 @media (max-width: 980px) { .lands { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .lands { grid-template-columns: 1fr; } .lands figure:nth-child(even) { transform: none; } .lands img { aspect-ratio: 16 / 10; } }
-/* The goal as a picture: the house's throne hall from the game, the crown waiting on its cushion. */
-.visual.hall, .row .visual.hall { margin: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
-.hall video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: 0 30px 60px rgba(60,40,20,.18); background: #e9d8bf; }
-.hall figcaption { text-align: center; color: var(--ink-2); font-size: 16px; font-style: italic; }
 .war-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 80px; }
 .war-grid figure { margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .war-grid img, .war-grid video { width: 100%; border-radius: 20px; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -577,14 +573,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .steine, .wunder-wide { margin: 56px 0 0; display: flex; flex-direction: column; gap: 12px; }
 .steine img, .wunder-wide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; box-shadow: 0 30px 60px rgba(60,40,20,.16); }
 .steine figcaption, .wunder-wide figcaption { text-align: center; color: var(--ink-2); font-size: 16px; font-style: italic; }
-/* Wonders (W7 draft): the cathedral wide, then the four works in a row like the four styles above. */
-#wunder .lands { margin-top: 40px; }
-/* Nine ranks: eight castles in a calm grid, the emperor's city wide below. */
-.raenge { margin-top: 72px; }
+/* The ranks: three castles large, the rest as outlines. */
+.row.ziel { align-items: end; }
+.raenge { margin-top: 64px; }
 .raenge h3 { font-family: var(--head); font-size: clamp(26px, 3vw, 36px); text-align: center; }
-.raenge .lands { margin-top: 32px; gap: 28px 20px; }
+.raenge .lands { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; gap: 28px 20px; }
 .raenge .lands figure:nth-child(even) { transform: none; }
-@media (max-width: 560px) { .raenge .lands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .raenge .lands img { aspect-ratio: 4 / 5; } .raenge .lands figcaption { font-size: 15px; } .raenge .lands figcaption b { font-size: 19px; } }
+.umrisse { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
+.umrisse img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 24px rgba(60,40,20,.08); }
+.verdienen { margin: 28px 0 0; text-align: center; font-family: var(--head); font-size: clamp(21px, 2.4vw, 30px); line-height: 1.25; text-wrap: balance; color: var(--ink); }
+@media (max-width: 560px) {
+  .raenge .lands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .raenge .lands figure:first-child { grid-column: 1 / -1; }
+  .raenge .lands img { aspect-ratio: 4 / 5; }
+  .raenge .lands figure:first-child img { aspect-ratio: 4 / 3; object-position: 50% 58%; }
+  .raenge .lands figcaption { font-size: 15px; } .raenge .lands figcaption b { font-size: 19px; }
+  .umrisse { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
+  .umrisse img { border-radius: 12px; }
+}
 </style>
 <style>
 /* W9: Bildreihen im Hochformat (Krieg, Burg), Fakten in zwei Spalten, Burg-Liste */
@@ -599,19 +605,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </style>
 
 <style>
-/* W13/W14: hall by the hour, market row, message at the table */
+/* W13/W14: market row, message at the table */
 .war-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 640px) { .war-grid.two { grid-template-columns: 1fr; } }
-/* The hall uncut: the day large, golden hour and night beside it. */
-.hours { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px; align-items: start; }
-.hours img { width: 100%; aspect-ratio: 736 / 772; object-fit: cover; border-radius: 16px; }
-.hours img:first-child { grid-row: 1 / span 2; height: 100%; }
 html[lang="en"] q { quotes: "\201C" "\201D"; }
 /* The four styles are wide pictures: two by two, uncut. */
 #welten .lands { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
 #welten .lands img { aspect-ratio: 16 / 9; }
 #welten .lands figure:nth-child(even) { transform: none; }
-@media (max-width: 560px) { #welten .lands { grid-template-columns: 1fr; } #wunder .lands img { aspect-ratio: 4 / 5; } }
+@media (max-width: 560px) { #welten .lands { grid-template-columns: 1fr; } }
 #haus .steine { margin-top: 104px; }
 @media (max-width: 640px) { #haus .steine { margin-top: 56px; } }
 .war-grid.two { row-gap: 40px; }
